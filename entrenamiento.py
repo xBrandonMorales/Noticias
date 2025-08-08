@@ -1,5 +1,5 @@
-from sklearn.feature_extraction.text import TfidVetorizer
-from sklearn.cluster import Kmeans
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.cluster import KMeans  
 
 titulos_noticias = [
     "Avances en inteligencia artificial impulsan nuevas aplicaciones médicas",
@@ -24,10 +24,12 @@ titulos_noticias = [
     "Nuevas plataformas de educación digital incorporan inteligencia artificial"
 ]
 
-vectorizador = TfidVetorizer(stop_words="english")
-X =vectorizador.fit_transform(titulos_noticias)
+vectorizador = TfidfVectorizer(stop_words="english")
+X = vectorizador.fit_transform(titulos_noticias)
 
-modelo = Kmeans(n_clusters=3, random_state=1234, n_init=10)
+modelo = KMeans(n_clusters=3, random_state=1234, n_init=10)  
 modelo.fit(X)
 
+
 print(X)
+print(f"Cluster{modelo.labels_}") 
